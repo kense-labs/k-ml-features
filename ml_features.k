@@ -1,7 +1,7 @@
 namespace ml_features;
 
 import std;
-import .internal.core;
+import .internal.ml_features_core;
 
 struct FeatureBatch {
     ok:          bool   = false,
@@ -28,10 +28,10 @@ fn transform_features(x0: const f64[:], x1: const f64[:], train_n: i64, clip: f6
     }
     // Fit mean strictly on train prefix [0..train_n)
     var m0 = 0.0;
-    for i in 0..train_n { m0 += core::clip_val(x0[i], clip); }
+    for i in 0..train_n { m0 += ml_features_core::clip_val(x0[i], clip); }
     m0 /= (train_n * 1.0);
-    let a = core::clip_val(x0[0], clip) - m0;
-    let b = core::clip_val(x1[0], clip);
+    let a = ml_features_core::clip_val(x0[0], clip) - m0;
+    let b = ml_features_core::clip_val(x1[0], clip);
     var out = FeatureBatch { ok: true, rc: 0, samples: n, out_dim: 5, train_mean0: m0, .. };
     out.first_row[0] = a;
     out.first_row[1] = b;

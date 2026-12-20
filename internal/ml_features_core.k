@@ -1,4 +1,4 @@
-namespace core;
+namespace ml_features_core;
 
 import std;
 
