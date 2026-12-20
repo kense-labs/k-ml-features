@@ -1,0 +1,9 @@
+namespace core;
+
+import std;
+
+fn clip_val(x: f64, bound: f64) -> f64 {
+    if x > bound { return bound; }
+    if x < -bound { return -bound; }
+    return x;
+}
