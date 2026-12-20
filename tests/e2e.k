@@ -12,5 +12,11 @@ fn main() {
     let bad = ml_features::transform_features(x0[..], x1[..], 4, 10.0);
     assert(!bad.ok && bad.rc == 2);
     assert(ml_features::features_diagnostic(bad.rc) == "invalid train_n split or clip bound");
+
+    let s1 = [1.0];
+    let b1 = ml_features::transform_features(x0[..], s1[..], 1, 10.0);
+    assert(!b1.ok && b1.rc == 1);
+    assert(ml_features::features_diagnostic(0) == "ok");
+    assert(ml_features::features_diagnostic(1) == "invalid sample pairs");
     print("E2E OK");
 }
