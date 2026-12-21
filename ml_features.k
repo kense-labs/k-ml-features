@@ -12,13 +12,13 @@ struct FeatureBatch {
     first_row:   f64[5] = [0.0; 5],
 }
 
-fn features_diagnostic(rc: i64) -> const u8[:] {
+inline fn features_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid sample pairs"; }
     return "invalid train_n split or clip bound";
 }
 
-fn transform_features(x0: const f64[:], x1: const f64[:], train_n: i64, clip: f64) -> FeatureBatch {
+inline fn transform_features(x0: const f64[:], x1: const f64[:], train_n: i64, clip: f64) -> FeatureBatch {
     let n = x0.len;
     if n < 1 || x1.len != n {
         return FeatureBatch { ok: false, rc: 1, .. };
